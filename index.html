@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101b35">
+  <title>SOCIAL QUEST | Нийгмийн ертөнц</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-icon">▦</span><span>SOCIAL QUEST<small>НИЙГМИЙН ЕРТӨНЦ</small></span></a>
+  <div id="userBadge" class="user-badge hidden"></div>
+  <button id="logoutBtn" class="btn ghost hidden">Гарах</button>
+</header>
+<main>
+  <section id="loginView" class="login-wrap">
+    <div class="hero">
+      <div class="eyebrow">8-Р АНГИ · НИЙГЭМ СУДЛАЛ</div>
+      <h1>Мэдлэгээ цуглуул.<br><span>Ертөнцөө бүтээ.</span></h1>
+      <p>Сэдвээ судалж, сорилуудаа давж, блок цуглуулан өөрийн тосгоныг байгуулаарай.</p>
+      <div class="hero-stats"><div><b>5</b><small>БҮЛЭГ</small></div><div><b>17</b><small>СЭДЭВ</small></div><div><b>∞</b><small>БОЛОМЖ</small></div></div>
+    </div>
+    <form id="loginForm" class="login-card">
+      <div class="card-icon">♟</div><h2>Аяллаа эхлүүлэх</h2><p>Өөрийн мэдээллээ оруулна уу.</p>
+      <label>Овог, нэр<input id="studentName" required maxlength="70" placeholder="Жишээ: Бат Болд"></label>
+      <label>Анги<input id="studentClass" required maxlength="20" placeholder="Жишээ: 8-3"></label>
+      <button class="btn primary wide" type="submit">Ертөнцөд нэвтрэх <span>→</span></button>
+      <button type="button" id="adminOpen" class="text-btn">Багшийн нэвтрэх хэсэг</button>
+      <small class="muted">Туршилтын хувилбар: мэдээлэл энэ төхөөрөмжийн browser-д хадгалагдана.</small>
+    </form>
+  </section>
+
+  <section id="studentView" class="hidden">
+    <div class="welcome-row"><div><div class="eyebrow">ТАНЫ СУРАЛЦАХ ОРЧИН</div><h1 id="welcomeTitle">Сайн байна уу!</h1><p>Өнөөдөр нэг шинэ зүйл сурч, ертөнцдөө нэг блок нэмээрэй.</p></div><div class="level-card"><span>ТҮВШИН</span><b id="levelNum">1</b><small>Суралцагч</small></div></div>
+    <div class="stats-grid">
+      <article class="stat"><span>⭐ Нийт оноо</span><b id="totalPoints">0</b></article>
+      <article class="stat"><span>🧱 Цуглуулсан блок</span><b id="totalBlocks">0</b></article>
+      <article class="stat"><span>📚 Дуусгасан сэдэв</span><b id="completedCount">0</b></article>
+      <article class="stat"><span>🏆 Амжилт</span><b id="progressPercent">0%</b></article>
+    </div>
+    <div class="section-heading"><div><div class="eyebrow">СУРАЛЦАХ АЯЛАЛ</div><h2>Бүлэг, сэдвүүд</h2></div><span class="muted">Сэдэв бүрийг нээж судлаарай</span></div>
+    <div id="chapters" class="chapter-grid"></div>
+    <div class="section-heading"><div><div class="eyebrow">МИНИЙ БҮТЭЭЛ</div><h2>Миний блокон байшин</h2></div><span class="muted">Олсон блокоороо чимэглээрэй</span></div>
+    <section class="builder-layout">
+      <div class="world-panel"><div class="world-sky"><div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div><div id="house" class="house"><div class="roof"></div><div class="wall"><div class="window"></div><div class="door"></div></div></div></div><div class="ground"></div><div class="world-caption">MY LITTLE WORLD <span id="houseLevel">Байшин · 1-р түвшин</span></div></div>
+      <div class="builder-info"><h3>Байшингаа хөгжүүл</h3><p>Даалгавар амжилттай хийхэд блок авна. Блок бүр байшингийн шинэ хэсэг нээхэд тусална.</p><div class="block-row"><span>🟫 Модон блок</span><b id="woodCount">0</b></div><div class="block-row"><span>🟩 Өвсөн блок</span><b id="grassCount">0</b></div><div class="block-row"><span>🟦 Чимэглэлийн блок</span><b id="gemCount">0</b></div><button id="buildBtn" class="btn primary wide">Байшингаа сайжруулах · 20 блок</button><small class="muted">Энэ хувилбарт байшингийн түвшин болон харагдах байдал өснө.</small></div>
+    </section>
+    <div class="section-heading"><div><div class="eyebrow">АНГИЙН АМЖИЛТ</div><h2>Шилдэг суралцагчид</h2></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Байр</th><th>Сурагч</th><th>Анги</th><th>Оноо</th></tr></thead><tbody id="leaderboard"></tbody></table></div>
+  </section>
+
+  <section id="lessonView" class="hidden">
+    <button id="backBtn" class="btn ghost">← Бүлэг рүү буцах</button>
+    <div class="lesson-head"><div class="eyebrow" id="lessonChapter"></div><h1 id="lessonTitle"></h1><p id="lessonIntro"></p></div>
+    <article class="lesson-card"><h3>📖 Судлах гол санаа</h3><p id="lessonContent"></p><div class="tip" id="lessonTip"></div></article>
+    <article class="quiz-card"><div class="quiz-top"><div><div class="eyebrow">МЭДЛЭГЭЭ ШАЛГАХ</div><h2>Сорилын даалгавар</h2></div><span id="quizCounter" class="pill">1 / 3</span></div><div id="questionArea"></div><div id="feedback" class="feedback hidden"></div><div class="quiz-actions"><button id="nextQuestion" class="btn primary" disabled>Дараагийн асуулт →</button></div></article>
+  </section>
+
+  <section id="adminView" class="hidden">
+    <div class="admin-head"><div><div class="eyebrow">БАГШИЙН УДИРДЛАГА</div><h1>Сурагчдын ахиц</h1><p>Энэ төхөөрөмжид хадгалагдсан сурагчдын үр дүн.</p></div><button id="adminBack" class="btn ghost">Сурагчийн хэсэг</button></div>
+    <div class="stats-grid"><article class="stat"><span>👥 Сурагч</span><b id="adminStudents">0</b></article><article class="stat"><span>⭐ Нийт оноо</span><b id="adminPoints">0</b></article><article class="stat"><span>📚 Гүйцэтгэл</span><b id="adminDone">0</b></article></div>
+    <div class="table-wrap"><table><thead><tr><th>Сурагч</th><th>Анги</th><th>Оноо</th><th>Блок</th><th>Дуусгасан сэдэв</th><th>Дэлгэрэнгүй</th></tr></thead><tbody id="adminTable"></tbody></table></div>
+    <p class="warning">⚠️ Демо админ PIN: <b>2468</b>. Нийтийн вебэд байрлуулахын өмнө Supabase Auth болон багшийн эрхийн хамгаалалт заавал холбоно. Энэ PIN нь бодит хамгаалалт биш.</p>
+  </section>
+</main>
+<footer> SOCIAL QUEST · Суралцах тусам ертөнц чинь хөгжинө.</footer>
+<div id="modal" class="modal hidden"><div class="modal-card"><button id="closeModal" class="close">×</button><div id="modalBody"></div></div></div>
+<script src="app.js"></script>
+</body></html>
